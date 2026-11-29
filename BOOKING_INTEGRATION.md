@@ -19,3 +19,7 @@ For a website-wide email fallback, disable either `launch.onlineBookingEnabled` 
 Open the booking page with each public service selected. Check the displayed total, next destination and service-specific email link. Repeat with JavaScript disabled. When direct booking is open, the Computer Care handoff should reach the agreed Calendly event. In restricted operation, check the destination before offering a time. Never submit a live charge to test routing.
 
 The scheduled **Public service health** workflow checks the public site and the portal. A failing run identifies the affected URL or check. Follow the run in GitHub Actions and enable failed-workflow notifications for the account responsible for operations. Compare the latest Pages deployment with the last successful one and inspect the owner dashboard for provider incidents. For a faulty release, revert the responsible commit and allow Pages to rebuild. For an outage, handle requests through hello@bytova.co.uk and reconcile existing bookings and payments against provider records before retrying. Rerun the workflow after recovery.
+
+## Deliver an attended session
+
+Use the Zoho Assist procedure in [the operator runbook](REMOTE-HELP-OPERATIONS.md). Customers receive private joining details for an agreed appointment. The public safety page and booking descriptions contain instructions only.

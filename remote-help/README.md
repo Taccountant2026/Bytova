@@ -9,7 +9,7 @@
 - Webhook verification for Stripe and Calendly using HMAC SHA256 over the exact raw request body, signed timestamps and replay tolerance.
 - Stripe **test** Checkout creation at the official service prices, with idempotency key and webhook-only paid status. Only matching ticket, session ID, GBP price and client reference can mark paid.
 - Calendly webhook handling is limited to an invitee URI already linked by the operator; matching by customer email is prohibited.
-- No built-in screen control. The operator may use appropriately licensed AnyDesk for an attended, customer-approved session according to the existing Bytova safety policy.
+- No built-in screen control. The operator may use Zoho Assist Free for an attended, customer-approved session according to the existing Bytova safety policy.
 
 ## Crucial limitations
 1. This service is **not deployed** and has no production D1 database, Turnstile site key, operator secret, Cloudflare Access policy, live Stripe checkout or connected Calendly webhook subscription yet.
@@ -30,7 +30,7 @@
 8. Run \`npm test\`, \`npx wrangler dev\`, and operator smoke tests with synthetic customers; ensure the public form submits only when Turnstile succeeds, staff UI shows no cases without a valid key, and other origins are rejected.
 9. Configure Calendly webhook subscriptions for invitee created/cancelled only if the connected plan supports them. Store the returned signing key via \`npx wrangler secret put CALENDLY_WEBHOOK_SIGNING_KEY\`. Verify actual event payloads from this account in staging.
 10. **Optional TEST payments**: set \`PAYMENTS_MODE="test"\`, \`STRIPE_TEST_SECRET_KEY\`, and \`STRIPE_TEST_WEBHOOK_SECRET\` via Wrangler secrets, using the separate Bytova Stripe account's **test keys**, never its live merchant keys. Listen for \`checkout.session.completed\`. Exercise duplicate events, tampered signatures, wrong amounts and out-of-order bookings.
-11. Test operator cases, access control, backup export and a permitted sample AnyDesk session from start to finish. Record evidence and user consent.
+11. Test operator cases, access control, backup export and a permitted sample Zoho Assist session from start to finish. Record evidence and user consent.
 12. Only after a separate live-payment security and UK consumer-law review would a future implementation enable live checkout. This version intentionally has no live checkout mode.
 
 ## Run and develop
@@ -42,7 +42,7 @@
 ## Security model
 - Operator endpoints use explicit bearer authentication. Cloudflare Access with MFA is a mandatory additional production boundary; an API key alone is not sufficient as a launch sign-off.
 - The customer intake uses Turnstile server verification; adding a Cloudflare rate-limit rule is mandatory before public launch.
-- The application does not collect or persist card numbers, customer passwords, MFA codes or AnyDesk session secrets. Prevent customers from entering secrets in free-text forms via guidance and review.
+- The application does not collect or persist card numbers, customer passwords, MFA codes or Zoho Assist session secrets. Prevent customers from entering secrets in free-text forms via guidance and review.
 - Stripe receipt confirmation is server-side, exact-amount, test-mode and ticket-bound. Browsers are never trusted to declare payment.
 - Customers need to initiate their own remote session and can disconnect at any time. Session screen recording or unattended access is not built in.
 - Backups, audit-log protection, SAR/deletion procedures and support hours must be separately approved and verified in the operating environment.

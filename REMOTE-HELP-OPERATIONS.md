@@ -26,7 +26,10 @@ The configuration in `site.config.json` marks `livePaymentsVerified:false`. Hist
 5. Only after verification update `payment: paid` (or accurately retain `awaiting_payment`). Do not send an untrue paid receipt.
 
 ## C. Prepare the session
-- Check your own machine, AnyDesk commercial-use entitlement, network and backup connectivity.
+- Use Bytova’s own Zoho Assist technician account with MFA. Verify the Free edition and rehearse with two authorised devices before offering screen control. Check invitation, customer approval, text chat, disconnect and denied re-entry. Record the date, edition and result, without session credentials. If the rehearsal is pending or the provider is unavailable, use written guidance or agree a new time.
+- At a confirmed appointment open the technician console, select **Remote Support** and start an attended session. Verify the booked recipient independently and share a fresh ID or invitation privately. In the dashboard, open the scheduled appointment to prepare the customer email. Keep codes and invitation links out of notes, analytics and shared records.
+- Ask the customer to open https://join.zoho.com/ or the expected private invitation, review the technician and approve the connection. Keep recording and unattended installation off. End the session from the console and ask the customer to close the app.
+- If an invitation reaches the wrong person or the customer reports an unexpected prompt, end the session immediately. Verify the contact before issuing a new invitation. Never reuse the previous ID.
 - Confirm remote access instructions come from the customer's expected Bytova contact route.
 - Explain that the customer initiates and approves the connection, remains present, may end access at any time and should close private documents before connecting.
 - Agree the exact issue and permitted changes before requesting access. Do not enable unattended access.

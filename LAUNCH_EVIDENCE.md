@@ -13,7 +13,7 @@ Current published contact/legal-notice information was checked before rewriting 
 - Leighton Liam Hepworth, trading as Bytova; sole trader; not VAT registered.
 - `hello@bytova.co.uk`; response aim within two working days.
 - Correspondence: Bytova, 65 Coronation Road, Stainforth, Doncaster, South Yorkshire DN7 5EU, United Kingdom.
-- The current remote-support process names AnyDesk and emailed joining instructions. These are remote-only appointments.
+- The earlier remote-support process named AnyDesk and emailed joining instructions. These are remote-only appointments.
 - The BSc (Hons) Computing & IT study statement was retained from the existing public, owner-confirmed context.
 
 ## Calendly and payments
@@ -85,3 +85,5 @@ All three configured Bytova event types were freshly read and patched only to re
 ## Final help and community revamp — 19 October 2026
 
 Added the Help & Community hub and three original complete guides, linked from the homepage, navigation, footer and relevant service journeys. Suggestions use private email rather than pretending there is a live forum or mailing service. Added a temporary preparation checklist, written-communication guidance, no-JavaScript mobile navigation and root-based recovery for nested 404 URLs. The release keeps the exact three-service catalogue and verified booking/payment configuration. No customer message, booking, payment or refund was created. Validation and publication evidence are recorded with the saved launch checkpoint.
+
+The current attended-support provider is Zoho Assist. Two-device acceptance on the Bytova Free edition requires an operator rehearsal.

@@ -83,7 +83,7 @@ test('legal identity, safety, privacy and consumer remedies are present without 
  assert.match(pages.get('privacy.html'),/controller/);
  assert.match(pages.get('privacy.html'),/12 months/);
  assert.match(pages.get('privacy.html'),/six years/);
- assert.match(pages.get('remote-support-safety.html'),/AnyDesk/);
+ assert.match(pages.get('remote-support-safety.html'),/Zoho Assist/);
  assert.match(pages.get('computer-care-safety-check.html'),/does not guarantee/);
  assert.doesNotMatch(html.map(([,p])=>p).join(''),/Provisional customer information|unpublished development preview|guaranteed virus-free/i);
 });
