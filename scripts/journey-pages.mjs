@@ -69,7 +69,7 @@ export function journeyPages({page,cards,dataSection,businessGuide,email,busines
      <section class="section choose-section" id="choose-route"><div class="container"><h2>How can I help?</h2>${audienceLinks(true)}</div></section>
      <section class="section section-soft"><div class="container"><h2>Prices and downloads</h2><div class="guide-grid">
        ${task('Remote support','£25 for 30 minutes of help with one issue. Compare the £29 Computer Care check and £35 setup session.','book.html','Compare appointments')}
-       ${task('Digital toolkits','Download a home computer care planner for £5, a website launch pack for £9 or a small business IT toolkit for £15.','digital-toolkits.html','See the toolkits')}
+       ${task('Digital toolkits','Download a home computer care planner for £5, a website launch pack for £9 or a small business IT toolkit for £15.','digital-toolkits.html#home-computer-care-planner','Try the £5 planner’s free sample')}
        ${task('Business packages','See what’s included in a website fix, email setup or IT health check. I’ll confirm your scope and total in writing.','business-packages.html','Compare business packages')}
      </div><p>${link('monthly-support.html','Compare monthly support and allowances','text-link')}</p></div></section>
      <section class="section section-soft"><div class="container personal-work"><div><h2>Work directly with me</h2>
