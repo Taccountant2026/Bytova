@@ -24,9 +24,13 @@ test('both independent launch gates are required for every online booking route'
   const data=JSON.parse(page.match(/<script id="booking-config" type="application\/json">(.*?)<\/script>/s)[1]);
   const permitted=enabled&&verified;
   assert.equal(data.enabled,permitted,`flags ${enabled}/${verified}`);
-  assert.equal(page.includes('data-booking-consent'),permitted);
-  assert.equal(/href="https:\/\/calendly\.com\//.test(page),permitted);
-  if(!permitted){assert.match(page,/data-booking-email/);assert.match(page,/mailto:hello@bytova\.co\.uk/);assert.doesNotMatch(page,/data-load-calendar/);}
+  for(const service of data.services){
+   const route=new URL(service.route);
+   assert.equal(route.protocol,permitted?'https:':'mailto:');
+   if(permitted)assert.equal(route.origin,'https://bytova.taccountant.chatgpt.site');
+   assert(page.includes('href="'+service.route.replaceAll('&','&amp;')+'"'),'static fallback for '+service.id);
+  }
+  assert.doesNotMatch(page,/href="https:\/\/calendly\.com\//);
   assert.doesNotMatch(page,/<iframe\b/,'No calendar request before opt-in');
  }
 });
@@ -38,8 +42,7 @@ test('booking endpoints are exactly the three verified retained Calendly mapping
   'https://calendly.com/leighton-hepworth22/bytova-windows-security-check',
  ]);
  const js=readFileSync('site.js','utf8');
- assert.match(js,/if \(!consent\.checked \|\| !config\.enabled\) return/);
- assert.match(js,/calendarContainer\.replaceChildren\(\)/);
+ assert.doesNotMatch(js,/calendly\.com|createElement\('iframe'\)/);
  assert.doesNotMatch(js,/fetch\(|localStorage|sessionStorage/);
 });
 
@@ -99,14 +102,15 @@ test('indexing follows the separate domain launch flag',()=>{
 });
 
 
-test('active booking page exposes the approved calendar choices with consent and email fallback',()=>{
+test('active booking page exposes the availability-controlled routes and email fallback',()=>{
  if(!config.launch.onlineBookingEnabled||!config.launch.calendarAvailabilityVerified)return;
  const page=pages.get('book.html');
  const data=JSON.parse(page.match(/<script id="booking-config" type="application\/json">(.*?)<\/script>/s)[1]);
  assert.equal(data.enabled,true);
- assert.deepEqual(data.services.map(s=>[s.name,s.price,s.minutes,s.url]),config.services.map(s=>[s.name,s.price,s.minutes,s.calendlyUrl]));
- assert.match(page,/data-booking-consent/);assert.match(page,/data-load-calendar disabled/);
- assert.match(page,/data-direct-booking hidden/);assert.match(page,/mailto:hello@bytova\.co\.uk/);
+ assert.deepEqual(data.services.map(s=>[s.name,s.price,s.minutes]),config.services.map(s=>[s.name,s.price,s.minutes]));
+ assert.deepEqual(data.services.map(s=>new URL(s.route).searchParams.get('service')),['remote-help','setup','care']);
+ assert.match(page,/data-booking-action/);assert.match(page,/data-booking-fallback/);
+ assert.match(page,/mailto:hello@bytova\.co\.uk/);
  assert.match(page,/early-start request/);assert.doesNotMatch(page,/<iframe\b/);
  assert.doesNotMatch(page,/Online checkout is not currently available|Live checkout is awaiting verification/);
 });

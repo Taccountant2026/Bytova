@@ -38,76 +38,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const choices = [...document.querySelectorAll('input[name="service"]')];
   const summary = document.querySelector('[data-booking-summary]');
   const emailButton = document.querySelector('[data-booking-email]');
-  const consent = document.querySelector('[data-booking-consent]');
-  const loadButton = document.querySelector('[data-load-calendar]');
-  const directLink = document.querySelector('[data-direct-booking]');
-  const calendarContainer = document.querySelector('[data-calendar-container]');
-  const liveSection = document.querySelector('[data-booking-live]');
-  const requestSection = document.querySelector('[data-booking-request]');
-  const availability = document.querySelector('[data-booking-availability]');
-  const nextTitle = document.getElementById('booking-next-title');
-  const online = (service) => config.enabled && service.online !== false;
+  const fieldset = document.querySelector('[data-booking-choices]');
+  const controls = document.querySelector('[data-booking-controls]');
+  const fallback = document.querySelector('[data-booking-fallback]');
+  const action = document.querySelector('[data-booking-action]');
+  if (!fieldset || !controls || !fallback || !action || !emailButton || !choices.length) return;
   const requested = new URLSearchParams(window.location.search).get('service');
-  const requestedChoice = choices.find((choice) => choice.value === requested);
+  const requestedChoice = choices.find(choice => choice.value === requested);
   if (requestedChoice) requestedChoice.checked = true;
-  const selectedService = () => config.services.find((service) => service.id === choices.find((choice) => choice.checked)?.value) || config.services[0];
-  const approvedUrl = (service) => {
-    if (!online(service)) throw new Error('Appointment must be agreed first');
-    const url = new URL(service.url);
-    if (url.protocol !== 'https:' || url.hostname !== 'calendly.com' || !url.pathname.startsWith('/leighton-hepworth22/')) throw new Error('Invalid booking provider');
-    return url;
-  };
-  const resetCalendar = () => {
-    if (calendarContainer) calendarContainer.replaceChildren();
-    if (consent) consent.checked = false;
-    if (loadButton) { loadButton.disabled = true; loadButton.textContent = 'Load Booking Calendar'; }
-    if (directLink) { directLink.hidden = true; directLink.removeAttribute('href'); }
-  };
-  const updateSelection = () => {
-    const service = selectedService();
-    if (summary) summary.textContent = `${service.name} · £${service.price} · ${service.minutes} minutes`;
-    if (emailButton) {
-      emailButton.href = service.emailUrl;
-      emailButton.textContent = `Email About ${service.name}`;
+
+  function showSelection() {
+    const selected = choices.find(choice => choice.checked);
+    const service = config.services.find(item => item.id === selected?.value);
+    if (!service?.route) return;
+    action.href = service.route;
+    action.textContent = service.action;
+    emailButton.href = service.emailUrl;
+    if (summary) {
+      summary.textContent = service.name + ' · £' + service.price + ' · ' + service.minutes + ' minutes';
+      summary.hidden = false;
     }
-    resetCalendar();
-    const canBook = online(service);
-    if (liveSection) liveSection.hidden = !canBook;
-    if (requestSection) requestSection.hidden = canBook;
-    if (nextTitle) nextTitle.textContent = canBook ? '2. Choose a time' : '2. Request an appointment';
-    if (availability) availability.textContent = `${service.name} is arranged on request. Send a request in your customer area so we can agree a suitable time. No appointment or payment is confirmed until separately agreed.`;
-  };
-  choices.forEach((choice) => choice.addEventListener('change', updateSelection));
-  updateSelection();
-  if (!config.enabled || !consent || !loadButton || !directLink || !calendarContainer) return;
-  consent.addEventListener('change', () => {
-    if (!consent.checked || !online(selectedService())) { resetCalendar(); return; }
-    try {
-      directLink.href = approvedUrl(selectedService()).href;
-      directLink.hidden = false;
-      loadButton.disabled = false;
-    } catch { resetCalendar(); }
-  });
-  let scheduled=false;
-  window.addEventListener('message',event=>{const frame=calendarContainer.querySelector('iframe');if(scheduled||event.origin!=='https://calendly.com'||!frame||event.source!==frame.contentWindow||event.data?.event!=='calendly.event_scheduled')return;scheduled=true;window.dispatchEvent(new CustomEvent('business-metric',{detail:{event:'booking_scheduled'}}));});
-  loadButton.addEventListener('click', () => {
-    if (!consent.checked || !config.enabled) return;
-    const service = selectedService();
-    if (!online(service)) return;
-    const url = approvedUrl(service);
-    url.searchParams.set('embed_domain', window.location.hostname);
-    url.searchParams.set('embed_type', 'Inline');
-    const frame = document.createElement('iframe');
-    frame.className = 'calendar-frame';
-    frame.title = `Book ${service.name} with Calendly`;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = url.href;
-    const notice = document.createElement('p');
-    notice.className = 'calendar-status';
-    notice.textContent = 'If the calendar does not appear, use “Open Booking in a New Tab” above or email Leighton. No appointment is confirmed until the booking provider confirms it.';
-    calendarContainer.replaceChildren(notice, frame);
-    window.dispatchEvent(new CustomEvent('business-metric',{detail:{event:'open_booking'}}));
-    loadButton.disabled = true;
-    loadButton.textContent = 'Booking Calendar Loaded';
-  });
+    fieldset.hidden = controls.hidden = false;
+    fallback.hidden = true;
+  }
+  choices.forEach(choice => choice.addEventListener('change', showSelection));
+  showSelection();
 });

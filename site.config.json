@@ -32,6 +32,7 @@
   "services": [
     {
       "id": "remote-tech-help",
+      "bookingKey": "remote-help",
       "name": "Remote Tech Help",
       "file": "remote-tech-help.html",
       "price": 25,
@@ -61,6 +62,7 @@
     },
     {
       "id": "setup-getting-started",
+      "bookingKey": "setup",
       "name": "Setup & Getting Started",
       "file": "setup-getting-started.html",
       "price": 35,
@@ -90,6 +92,7 @@
     },
     {
       "id": "computer-care-safety-check",
+      "bookingKey": "care",
       "name": "Computer Care & Safety Check",
       "file": "computer-care-safety-check.html",
       "price": 29,

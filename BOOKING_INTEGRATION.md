@@ -1,25 +1,21 @@
-# Booking configuration
+# Appointment routing
 
-Verified configuration date: 16 October 2026.
+The public booking page reads prices, durations and service keys from `site.config.json`. Customers can choose an appointment with JavaScript disabled and can email hello@bytova.co.uk about any service.
 
-| Customer service | Duration | Total price | Retained Calendly URL |
-| --- | --- | --- | --- |
-| Remote Tech Help | 30 minutes | £25 | `https://calendly.com/leighton-hepworth22/bytova-remote-computer-help` |
-| Setup & Getting Started | 60 minutes | £35 | `https://calendly.com/leighton-hepworth22/bytova-pc-speed-up` |
-| Computer Care & Safety Check | 60 minutes | £29 | `https://calendly.com/leighton-hepworth22/bytova-windows-security-check` |
+| Appointment | Price and duration | Owner-controlled route key |
+| --- | --- | --- |
+| Remote Tech Help | £25 for 30 minutes | remote-help |
+| Setup & Getting Started | £35 for 60 minutes | setup |
+| Computer Care & Safety Check | £29 for 60 minutes | care |
 
-Calendly event names, descriptions, prices/durations and custom remote locations have been updated and read back through the connected API. The older URL slugs are retained for continuity. Four unrelated extra support event types were deactivated; the owner's separate personal event was left unchanged.
+## Adjust availability
 
-Availability uses the Europe/London calendar. API slot checks included a date after the October daylight-saving change. The website does not hard-code availability or invent dates.
+Use the operating mode and capacity controls in the Bytova owner dashboard. The public links go to the portal’s `/book-service?service=…` route. It decides whether to open the calendar, accept a written request or direct a customer to existing support. No site rebuild is needed for mode changes. Computer Care is the only appointment configured for the direct calendar. A written request creates no booking or payment commitment.
 
-## Website gate
+For a website-wide email fallback, disable either `launch.onlineBookingEnabled` or `launch.calendarAvailabilityVerified` and publish the site. These flags control link availability and do not certify that a payment has settled.
 
-Both `launch.onlineBookingEnabled` and `launch.livePaymentsVerified` in `site.config.json` must be `true` to render online booking controls. The same combined result is supplied to the browser. Tests cover all four flag combinations. Both flags are now `true` after live Stripe configuration and actual public GBP prices/durations were verified. No real completed booking or charge was submitted during verification.
+## Verify and recover
 
-Visitors choose one service and opt in to use Calendly. An email fallback remains available for suitability questions or booking help. The website does not send email itself. If either configuration gate is later disabled, the page returns to its email-first route.
+Open the booking page with each public service selected. Check the displayed total, next destination and service-specific email link. Repeat with JavaScript disabled. When direct booking is open, the Computer Care handoff should reach the agreed Calendly event. In restricted operation, check the destination before offering a time. Never submit a live charge to test routing.
 
-The calendar is absent until the customer opts in and requests it. The provider URL is restricted to the three configured HTTPS Calendly event URLs. The iframe and direct-link permission are reset when the service changes or the opt-in is withdrawn. No personal information is prefilled into provider URLs. A no-JavaScript fallback explains the external-provider privacy implications before its links.
-
-## Appointment delivery
-
-Calendly supplies the appointment confirmation after its booking/payment flow. Leighton emails the agreed support details and joining instructions for the AnyDesk session. Customers remain present and control access. Early-start requests are collected by customer email before work begins; a website checkbox is not treated as a durable consent record.
+The scheduled **Public service health** workflow checks the public site and the portal. A failing run identifies the affected URL or check. Follow the run in GitHub Actions and enable failed-workflow notifications for the account responsible for operations. Compare the latest Pages deployment with the last successful one and inspect the owner dashboard for provider incidents. For a faulty release, revert the responsible commit and allow Pages to rebuild. For an outage, handle requests through hello@bytova.co.uk and reconcile existing bookings and payments against provider records before retrying. Rerun the workflow after recovery.

@@ -41,7 +41,7 @@
   prefs.onclick=()=>show(true);if(!choice&&!doNotTrack)show();else pageEvents();
   window.addEventListener('business-metric',event=>{if(event?.detail&&typeof event.detail.event==='string')measure(event.detail.event,event.detail);});
   window.addEventListener('business-page-context',pageEvents);
-  document.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a)return;try{const url=new URL(a.href);if(url.hostname==='calendly.com')measure('open_booking');if(url.protocol==='mailto:')measure('contact_intent');}catch{}});
+  document.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a)return;try{const url=new URL(a.href);if(url.origin==='https://bytova.taccountant.chatgpt.site'&&url.pathname==='/book-service')measure('open_booking');if(url.protocol==='mailto:')measure('contact_intent');}catch{}});
   window.addEventListener('storage',event=>{if(event.key===key){choice=readChoice(event.newValue);setGoogleConsent(Boolean(choice?.allowed));if(panel){close();}if(choice?.allowed)pageEvents();}});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel&&choice)close();});
  }).catch(()=>{});

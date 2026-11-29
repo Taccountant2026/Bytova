@@ -137,3 +137,6 @@
 /* Keep consent and review controls steady while focus moves between form steps. */
 html:has(.brief-controls) { scroll-behavior: auto; }
 .brief-controls :is(input, textarea, select, button, [tabindex="-1"]) { scroll-margin-block: 10px; }
+
+.personal-intro .hero-link { color: white; text-underline-offset: .25em; font-weight: 650; }
+.booking-layout [hidden] { display: none; }

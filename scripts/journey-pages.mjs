@@ -63,18 +63,22 @@ export function journeyPages({page,cards,dataSection,businessGuide,email,busines
     'Work directly with Leighton Hepworth for household tech support, small-business websites and data projects, or freelance and contract work.',
     `<section class="hero personal-hero" aria-labelledby="hero-title">
       <img class="hero-image" src="./assets/leighton-workspace.webp" alt="Leighton Hepworth in his computer workspace" width="832" height="1248" fetchpriority="high"><div class="hero-shade"></div>
-      <div class="container personal-intro"><div><h1 id="hero-title">Technology that works<br>for your world.</h1>
-      <p>I’m Leighton Hepworth, the independent IT and digital specialist behind Bytova. I help people with everyday technology, build digital tools for small businesses and take on freelance IT and data work.</p>
-      ${link('#choose-route','Find the right service','button')}</div></div></section>
+      <div class="container personal-intro"><div><h1 id="hero-title">IT help for your home<br>and small business.</h1>
+      <p>I’m Leighton Hepworth. I help with everyday computer problems, build websites for small businesses and take on freelance IT and data work. You deal directly with me.</p>
+      <div class="watch-actions">${link('book.html','Compare remote appointments','button')}${link('#choose-route','Explore services','hero-link')}</div></div></div></section>
      <section class="section choose-section" id="choose-route"><div class="container"><h2>How can I help?</h2>${audienceLinks(true)}</div></section>
-     ${nextStep("Free IT support for UK charities","I offer eligible UK charities a free initial remote IT support session of up to 30 minutes, with further help considered where time allows. Requests are reviewed individually and there is no obligation to buy anything.",button('charity-it-support.html',"Explore free charity support"))}
-     ${nextStep("RetroReplay UK Gives Back","RetroReplay UK already contributes to charities through participating eBay for Charity sales. Only charity-designated eBay listings carry a donation; direct purchases at retroreplay.uk do not automatically donate.",button('https://retroreplay.uk/giving-back',"See RRUK's charity support"))}
+     <section class="section section-soft"><div class="container"><h2>Prices and downloads</h2><div class="guide-grid">
+       ${task('Remote support','£25 for 30 minutes of help with one issue. Compare the £29 Computer Care check and £35 setup session.','book.html','Compare appointments')}
+       ${task('Digital toolkits','Download a home computer care planner for £5, a website launch pack for £9 or a small business IT toolkit for £15.','digital-toolkits.html','See the toolkits')}
+       ${task('Business packages','See what’s included in a website fix, email setup or IT health check. I’ll confirm your scope and total in writing.','business-packages.html','Compare business packages')}
+     </div><p>${link('monthly-support.html','Compare monthly support and allowances','text-link')}</p></div></section>
      <section class="section section-soft"><div class="container personal-work"><div><h2>Work directly with me</h2>
-       <p>Running the RetroReplay UK shop means I use the same tools I help businesses with. I’ve also taught technical learners and repaired computers and games consoles. I’ll explain the options and agree the work with you in writing.</p><div class="watch-actions">${work}${link('qualifications.html','Qualifications and Cisco badges','text-link')}</div></div>
+       <p>Running the RetroReplay UK shop means I use the same tools I help businesses with. I’ve also taught technical learners and repaired computers and games consoles. I’ll explain the options and agree the work with you in writing.</p><div class="watch-actions">${link('professional-portfolio.html','Explore my professional portfolio','text-link')}${work}${link('qualifications.html','Qualifications and Cisco badges','text-link')}</div></div>
        <div id="youtube"><h2>Bytova on YouTube</h2><p>I share practical tech tips and walkthroughs you can follow at your own pace.</p>
        <a class="featured-short" href="${href(short.url)}"><img src="./assets/youtube-windows-shortcut.webp" width="480" height="360" loading="lazy" alt=""><span><strong>${esc(short.label)}</strong><span class="choice-action">Watch the Short</span></span></a>
        <div class="watch-actions">${watch}</div>
        ${otherProfiles.length ? `<p class="channel-links">Also find me on ${otherProfiles.map(p=>link(p.url,p.label)).join(' · ')}.</p>` : ''}</div></div></section>
+     <section class="section"><div class="container"><h2>Support for UK charities</h2><p>Eligible charities can request a free initial remote session of up to 30 minutes, subject to availability.</p><div class="watch-actions">${link('charity-it-support.html','Request charity support','text-link')}${link('https://retroreplay.uk/giving-back','RetroReplay UK’s charity contributions','text-link')}</div></div></section>
      ${nextStep('Already in touch?','Open your customer area to follow up on a request or manage an appointment.',button(customerArea,'Open customer area'))}`,
      '<link rel="preload" href="./assets/leighton-workspace.webp" as="image" fetchpriority="high">');
 
@@ -92,7 +96,7 @@ export function journeyPages({page,cards,dataSection,businessGuide,email,busines
      ${task('Repair or upgrade a device','Tell me the model and symptoms. I’ll check suitability and agree any diagnostic charge or handover with you first.','computer-hardware-repairs.html?audience=household','Ask about a repair')}
      ${task('Get a digital task done','I can combine scanned pages into one PDF or help organise a collection of photos. Describe the result and I’ll quote by email.',home.enquiry+'&task=digital','Describe my task')}
      </div></div></section><section class="section section-soft" id="remote-appointments"><div class="container"><div class="section-heading centre"><h2>Remote appointments</h2>
-     <p>Compare the duration and price. Computer Care has an online calendar. I arrange Remote Tech Help and Setup by email.</p></div>${cards()}</div></section>
+     <p>Compare the duration and price. Computer Care offers a calendar when direct booking is open. I arrange Remote Tech Help and Setup by email.</p></div>${cards()}</div></section>
      <section class="section"><div class="container detail-columns"><div><h2>Repairs, upgrades and setup</h2><p>For hands-on work, I’ll agree the job, price and handover before you send or bring equipment. I also offer guided technology tuition, help with accessibility settings and online safety advice. Describe one task and your preferred pace or written format.</p></div>${services(projectServices.filter(s=>s.group!=='business'),'household')}</div></section>
      ${nextStep('Monthly help and printable resources','Compare a capped monthly plan or a one-off download for organising your computer care.',link('monthly-support.html','Compare monthly plans','text-link')+link('digital-toolkits.html','Explore digital toolkits','text-link'))}
      ${nextStep('Prefer to try it yourself?','My written guides and YouTube channel cover everyday tech questions.',link('help.html','Read the guides','text-link')+link(channel,'Watch on YouTube','text-link'))}`);
