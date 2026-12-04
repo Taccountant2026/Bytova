@@ -49,6 +49,26 @@ async function verify() {
   const queryAlias=await get('products/one-to-one-technology-lesson?_pos=1&_sid=961f4648e&_ss=r');
   assert.equal(queryAlias.status,200,'historic query variant');
   assert.ok((await queryAlias.text()).includes(canonicalOf(legacyPages['products/one-to-one-technology-lesson/index.html'])));
+  // 4 December Search Console: preserve legitimate query variants and real 404s.
+  await verifyTarget('accessibility.html');
+  const home=await get('');
+  assert.equal(home.status,200);
+  assert.ok((await home.text()).includes('href="./accessibility.html"'),'accessibility link missing from home');
+  for(const slug of ["account-recovery-assistance","business-automation-setup-1","business-digital-audit","home-cctv-doorbell-setup","one-to-one-technology-lesson","small-business-it-support","virus-adware-browser-clean-up","windows-10-to-windows-11-upgrade-workbook","windows-safety-upgrade-check","etsy-shop-listing-seo"]){
+    const path='products/'+slug;
+    const response=await get(path+'?_pos=1');
+    assert.equal(response.status,200,path+' query variant');
+    assert.ok((await response.text()).includes(canonicalOf(legacyPages[path+'/index.html'])),path+' query canonical');
+  }
+  for(const [path,canonical] of [['book.html?service=remote-tech-help','book.html'],['project-enquiry.html?service=business-it','project-enquiry.html']]){
+    const response=await get(path,{redirect:'manual'});
+    assert.equal(response.status,200,path);
+    assert.ok((await response.text()).includes(canonicalOf(canonical)),path+' query canonical');
+  }
+  for(const path of ["cart","search","cdn/shop/t/1/assets/product-form.js","customer_authentication/login","services/login_with_shop/authorize","policies/shipping-policy"]){
+    const response=await get(path,{redirect:'manual'});
+    assert.equal(response.status,404,path+' retired Shopify route should stay 404');
+  }
   const missing=await get('by-site-quality-check-missing-1127',{redirect:'manual'});
   assert.equal(missing.status,404);
   for(const url of urls) assert.doesNotMatch(url,/\/customer_authentication\/|\/services\/login_with_shop\/|\/cdn\/shop\/|\.atom$|\/search$|\/assets\/|[?#]/);

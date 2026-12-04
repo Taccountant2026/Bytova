@@ -116,5 +116,6 @@ export const legacyPages={
  'pages/privacy-policy/index.html':'privacy.html',
  'pages/discuss-your-business-needs/index.html':'project-enquiry.html',
  'pages/how-it-works/index.html':'how-it-works.html',
- 'pages/pc-speed-help/index.html':'computer-care-safety-check.html'
+ 'pages/pc-speed-help/index.html':'computer-care-safety-check.html',
+ 'pages/business-digital-audit/index.html':'business-check.html'
 };
