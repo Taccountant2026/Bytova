@@ -65,9 +65,211 @@ async function verify() {
     assert.equal(response.status,200,path);
     assert.ok((await response.text()).includes(canonicalOf(canonical)),path+' query canonical');
   }
-  for(const path of ["cart","search","cdn/shop/t/1/assets/product-form.js","customer_authentication/login","services/login_with_shop/authorize","policies/shipping-policy"]){
+  for(const path of ["cart","search","cdn/shop/t/1/assets/product-form.js","customer_authentication/login","services/login_with_shop/authorize","policies/shipping-policy","pages/shipping-policy-old"]){
     const response=await get(path,{redirect:'manual'});
     assert.equal(response.status,404,path+' retired Shopify route should stay 404');
+  }
+  // December 7: test every distinct reported recoverable query URL, plus form parameters.
+  const reportedQueries=[
+  [
+    "products/one-to-one-technology-lesson?_pos=1&_sid=961f4648e&_ss=r",
+    null
+  ],
+  [
+    "products/one-to-one-technology-lesson?_pos=1&_sid=2cc0383e5&_ss=r",
+    null
+  ],
+  [
+    "products/one-to-one-technology-lesson?variant=64253188342137",
+    null
+  ],
+  [
+    "products/virus-adware-browser-clean-up?jdgm_referral_location=widget&ref=judge.me&utm_campaign=judgeme-review-site&utm_medium=referral&utm_source=judgeme",
+    null
+  ],
+  [
+    "products/virus-adware-browser-clean-up?_pos=1&_sid=f3ec9e50c&_ss=r",
+    null
+  ],
+  [
+    "products/home-cctv-doorbell-setup?_pos=1&_sid=10539b2c4&_ss=r",
+    null
+  ],
+  [
+    "products/windows-10-to-windows-11-upgrade-workbook?_pos=1&_sid=448079388&_ss=r",
+    null
+  ],
+  [
+    "products/small-business-it-support?_pos=1&_sid=ee84fb1fc&_ss=r",
+    null
+  ],
+  [
+    "products/business-automation-setup-1?_pos=1&_sid=8eab8f782&_ss=r",
+    null
+  ],
+  [
+    "products/small-business-it-support?_pos=1&_sid=b04626386&_ss=r",
+    null
+  ],
+  [
+    "products/business-automation-setup-1?_pos=1&_sid=f280ad56b&_ss=r",
+    null
+  ],
+  [
+    "products/small-business-it-support?variant=64230426313081",
+    null
+  ],
+  [
+    "products/business-automation-setup-1?variant=64230431719801",
+    null
+  ],
+  [
+    "products/windows-safety-upgrade-check?_pos=1&_sid=24c17e5e4&_ss=r",
+    null
+  ],
+  [
+    "products/windows-safety-upgrade-check?variant=64230380503417",
+    null
+  ],
+  [
+    "products/business-digital-audit?_pos=1&_sid=65d9d0359&_ss=r",
+    null
+  ],
+  [
+    "products/business-digital-audit?variant=64230422020473",
+    null
+  ],
+  [
+    "products/business-digital-audit?_pos=1&_sid=ee2e2f057&_ss=r",
+    null
+  ],
+  [
+    "products/account-recovery-assistance?_pos=1&_sid=1243ab7ce&_ss=r",
+    null
+  ],
+  [
+    "products/account-recovery-assistance?variant=64253176152441",
+    null
+  ],
+  [
+    "products/windows-10-to-windows-11-upgrade-workbook?_pos=1&_sid=13ebab0b9&_ss=r",
+    null
+  ],
+  [
+    "book.html?service=computer-care-safety-check",
+    "book.html"
+  ],
+  [
+    "project-enquiry.html?service=website-fixes",
+    "project-enquiry.html"
+  ],
+  [
+    "book.html?service=setup-getting-started",
+    "book.html"
+  ],
+  [
+    "book.html?service=remote-tech-help",
+    "book.html"
+  ],
+  [
+    "project-enquiry.html?service=business-email&package=Business%20Email%20Setup",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=business-it&package=Business%20IT%20Health%20Check",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=websites&package=Small%20Business%20Website",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=website-fixes&package=Small%20Website%20Fix",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=marketing&package=Website%20Health%20%26%20SEO%20Audit",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=websites&package=One-page%20Business%20Website",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=storage",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=devices",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=ecommerce",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=repairs",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=marketing",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=transfer",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=repairs&funnel=repairs",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=business-it",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=websites&funnel=websites",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=ecommerce&funnel=ecommerce",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=upgrades",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=business-it&funnel=business-it",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=automation",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=marketing&funnel=marketing",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=websites",
+    "project-enquiry.html"
+  ],
+  [
+    "project-enquiry.html?service=automation&funnel=automation",
+    "project-enquiry.html"
+  ]
+];
+  for(let i=0;i<reportedQueries.length;i+=6){
+    await Promise.all(reportedQueries.slice(i,i+6).map(async ([path,canonical])=>{
+      const target=canonical||legacyPages[path.split('?')[0]+'/index.html'];
+      assert.ok(target,path+' missing canonical mapping');
+      const response=await get(path);
+      assert.equal(response.status,200,path+' status');
+      assert.equal(new URL(response.url).origin,new URL(origin).origin,path+' unexpected origin');
+      assert.ok((await response.text()).includes(canonicalOf(target)),path+' wrong canonical');
+      await verifyTarget(target);
+    }));
   }
   const missing=await get('by-site-quality-check-missing-1127',{redirect:'manual'});
   assert.equal(missing.status,404);
