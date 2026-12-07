@@ -2,6 +2,7 @@
 // content on GitHub Pages, which cannot send arbitrary server-side redirects.
 // Keep these aliases out of the sitemap and point them at the current canonical.
 export const legacyPages={
+ 'products/home-wi-fi-health-check/index.html':'wifi-printers-device-setup.html',
  'policies/subscription-policy/index.html':'monthly-support.html',
  'pages/home-support/index.html':'home-tech-help.html',
  'pages/business-it-support/index.html':'small-business-it-support.html',
