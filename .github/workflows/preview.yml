@@ -18,28 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.4'
-      - name: Build and validate site
-        run: |
-          npm run build
-          npm run check
-          npm test
       - uses: actions/configure-pages@v5
-      - name: Prepare public preview
+      - name: Keep Bytova offline
         run: |
-          mkdir -p _site
-          find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.mjs' -o -name '*.jpg' -o -name '*.svg' -o -name '*.png' -o -name '*.ico' -o -name 'robots.txt' -o -name 'sitemap.xml' -o -name 'CNAME' \) -exec cp {} _site/ \;
-          cp -R assets _site/assets
-          cp ec4016f677e19a82223dec083c43acd8.txt bd5ca9e836b8efc074c92d2b388f6679.txt _site/
-          for directory in pages blogs products collections policies; do
-            if [ -d "$directory" ]; then
-              cp -R "$directory" "_site/$directory"
-            fi
-          done
-          rm -f _site/assets/SOURCES.md
+          mkdir _site
+          cp CNAME _site/
           touch _site/.nojekyll
+          echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title><h1>Site unavailable</h1></html>' > _site/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -48,5 +33,3 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Test published search routes
-        run: node scripts/check-deployed-search.mjs
